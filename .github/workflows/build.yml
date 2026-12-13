@@ -125,7 +125,7 @@ jobs:
 
   macos:
     name: Build macOS universal binary
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - name: Checkout sources
         uses: actions/checkout@v6

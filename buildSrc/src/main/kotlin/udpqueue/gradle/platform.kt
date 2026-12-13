@@ -5,6 +5,9 @@ import org.gradle.api.Project
 // See https://github.com/sedmelluq/lavaplayer/blob/master/common/src/main/java/com/sedmelluq/lava/common/natives/architecture/DefaultArchitectureTypes.java
 // identifier is the suffix used after the system name
 fun Project.getPlatform(triplet: String = targetPlatform) = when {
+    // Android (bionic), e.g. a JDK running in Termux. Before the linux checks, the triplet is aarch64-linux-android
+    triplet.startsWith("aarch64") && "android" in triplet -> "linux-bionic-aarch64"
+
     triplet.startsWith("x86_64") && "linux" in triplet && "musl" in triplet -> "linux-musl-x86-64"
     triplet.startsWith("i686") && "linux" in triplet && "musl" in triplet -> "linux-musl-x86"
     triplet.startsWith("aarch64") && "linux" in triplet && "musl" in triplet -> "linux-musl-aarch64"

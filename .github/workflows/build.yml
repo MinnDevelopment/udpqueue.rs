@@ -77,6 +77,29 @@ jobs:
           which ${{ matrix.arch }}-linux-musl-gcc
           ./gradlew build -Ptarget=${{ matrix.target }}
 
+  android:
+    name: Build aarch64-linux-android
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout sources
+        uses: actions/checkout@v6
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: stable
+          targets: aarch64-linux-android
+      - name: Set up JDK
+        uses: actions/setup-java@v5
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+          cache: 'gradle'
+      # Links with the NDK preinstalled on the runner, API level 24 like Termux
+      - name: Run Gradle Build
+        run: |
+          export CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER="$ANDROID_NDK_LATEST_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android24-clang"
+          ./gradlew build -Ptarget=aarch64-linux-android
+
   windows:
     strategy:
       matrix:

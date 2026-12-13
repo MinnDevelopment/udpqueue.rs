@@ -34,6 +34,10 @@ Windows aarch64:
 
 [![](https://img.shields.io/maven-central/v/club.minnced/udpqueue-native-win-aarch64?color=blue&label=win-aarch64&logo=windows&logoColor=white)](https://search.maven.org/artifact/club.minnced/udpqueue-native-win-aarch64)
 
+Android aarch64 (bionic, e.g. a JDK running in Termux):
+
+[![](https://img.shields.io/maven-central/v/club.minnced/udpqueue-native-linux-bionic-aarch64?color=blue&label=linux-bionic-aarch64&logo=android&logoColor=white)](https://search.maven.org/artifact/club.minnced/udpqueue-native-linux-bionic-aarch64)
+
 MacOS/Darwin universal (x86 intel & aarch64 M1):
 
 [![](https://img.shields.io/maven-central/v/club.minnced/udpqueue-native-darwin?color=blue&label=darwin&logo=apple&logoColor=white)](https://search.maven.org/artifact/club.minnced/udpqueue-native-darwin)
